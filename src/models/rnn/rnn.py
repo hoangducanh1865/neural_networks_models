@@ -1,4 +1,4 @@
-import tensorflow as tf
+import torch
 from src.models.linear_regression.linear_regression import LinearRegression
 from src.config.config import Config as cfg
 

@@ -1,11 +1,11 @@
 import matplotlib.pyplot as plt
-from src.dataset.data import Data
+from src.dataset.dataset import Dataset
 from src.models.rnn.rnn import RNN
 from src.trainer.trainer import Trainer
 
 
 def main():
-    data = Data()
+    data = Dataset()
     dataloader = data.get_dataloader(train=True)
     
     model = RNN()

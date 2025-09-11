@@ -1,4 +1,4 @@
-import tensorflow as tf
+import torch
 from src.config.config import Config as cfg 
 
 
@@ -16,9 +16,9 @@ class Trainer:
             self.__train_minibatch(x_batch, y_batch, epoch)
     
     def __train_minibatch(self, x, y, epoch):
-        y_hat = self.model(x) # forwward
+        y_hat = self.model(x) # forward
             
-        batch_size = tf.shape(x)[0]
+        batch_size = x.shape[0]
         
         loss = self.model.loss_fn(batch_size, y, y_hat)
         
@@ -26,4 +26,4 @@ class Trainer:
         
         self.model.step(dL_dW, dL_db)
         
-        print(f"Epoch: {epoch + 1} - Loss: {loss.numpy().item():.4f}")
+        print(f"Epoch: {epoch + 1} - Loss: {loss.item():.4f}")
